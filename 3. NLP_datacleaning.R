@@ -115,9 +115,9 @@ E_replace <- E_impute %>% # Replace all non-reported values with absent
   )
 
 ## Save dataframes
-write.csv(E_complete, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_complete_case.csv')
-write.csv(E_impute, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed.csv')
-write.csv(E_replace, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_replaced.csv')
+write.csv(E_complete, 'ELEMENT_NLP_add-on_complete_case.csv')
+write.csv(E_impute, 'ELEMENT_NLP_add-on_imputed.csv')
+write.csv(E_replace, 'ELEMENT_NLP_add-on_replaced.csv')
 
 
 ## >> Validation dataset
@@ -217,5 +217,5 @@ A_rep <- A_imp %>%
   )
 
 ## Save dataframes
-write.csv(A_imp, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed_ANHA.csv')
-write.csv(A_rep, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_replaced_ANHA.csv')
+write.csv(A_imp, 'ELEMENT_NLP_add-on_imputed_ANHA.csv')
+write.csv(A_rep, 'ELEMENT_NLP_add-on_replaced_ANHA.csv')
