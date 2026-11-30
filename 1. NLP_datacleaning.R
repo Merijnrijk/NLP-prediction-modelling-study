@@ -4,12 +4,14 @@
 library(tidyverse)
 library(haven)
 
+## Set working directory
+setwd(selectDirectory())
+
 ## Load dataframes
-setwd('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Bronbestanden')
-E <- read.csv('ELEMENT_PM1_dataset.csv')
-A <- read.csv('External_validation_ cohort.csv')
-NLP <- read_sav('9199_UMCU_ELEMENT_CBSJHN_aanvulling_20250904_1_ttpCBKV1.sav')
-NLP_A <- read_sav('9199_UMCU_ELEMENT_CBSANHA_aanvulling_20251008_1_ttpCBKV1.sav')
+E <- read.csv('Development_cohort_linked.csv')
+A <- read.csv('Validation_cohort_linked.csv')
+NLP <- read_sav('Development_cohort_linked_NLP.csv')
+NLP_A <- read_sav('Validation_cohort_linked_NLP.csv')
 
 ## >> DEVELOPMENT DATASET
 
