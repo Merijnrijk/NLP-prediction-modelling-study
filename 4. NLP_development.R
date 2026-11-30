@@ -6,10 +6,11 @@ library(lubridate)
 library(glmnet)
 library(CalibrationCurves)
 library(ggthemes)
+library(rstudioapi)
 options(scipen=999, digits=3)
 
-## Load datasets
-setwd('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes')
+## Set working directory, load datasets
+setwd(selectDirectory())
 E1 <- read.csv('ELEMENT_NLP_add-on_complete_case.csv')
 E2 <- read.csv('ELEMENT_NLP_add-on_imputed.csv')
 E3 <- read.csv('ELEMENT_NLP_add-on_replaced.csv')
