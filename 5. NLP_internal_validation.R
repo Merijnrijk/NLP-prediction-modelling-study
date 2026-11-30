@@ -7,10 +7,13 @@ library(glmnet)
 library(CalibrationCurves)
 library(ggthemes)
 library(boot)
+library(rstudioapi)
 options(scipen=999, digits=3)
 
+## Set working directory
+setwd(selectDirectory())
+
 ## Load datasets
-setwd('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes')
 E1 <- read.csv('ELEMENT_NLP_add-on_complete_case.csv')
 E2 <- read.csv('ELEMENT_NLP_add-on_imputed.csv')
 E3 <- read.csv('ELEMENT_NLP_add-on_replaced.csv')
@@ -437,4 +440,4 @@ internal_validation[6,8] <- quantile(boot_clinical_rep$t[,7], probs = 0.025) - m
 internal_validation[6,9] <- quantile(boot_clinical_rep$t[,7], probs = 0.975) - mean(boot_clinical_rep$t[,4])
 
 # Save internal validation results
-write.csv(internal_validation, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/internal_validation.csv')
+write.csv(internal_validation, 'internal_validation.csv')
