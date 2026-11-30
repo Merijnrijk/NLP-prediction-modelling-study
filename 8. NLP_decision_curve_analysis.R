@@ -1,18 +1,21 @@
-## NLP add-on decision curve analysis
-## For now only for imputed dataset
+## NLP add-on decision curve analysis, only for 'imputed' dataset (not reported is category = 2)
 
 # Loading packages
 library(tidyverse)
 library(dcurves)
 library(glmnet)
 library(ggthemes)
+library(rstudioapi)
+options(scipen=999, digits=3)
+
+## Set working directory
+setwd(selectDirectory())
 
 #########################
 ## Development dataset ##
 #########################
 
 # Loading data
-setwd('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes')
 E <- read.csv('ELEMENT_NLP_add-on_imputed.csv')
 
 # Create model matrices
@@ -91,7 +94,7 @@ dcurves::dca(
     size = ''
   ) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/DCA_clinical_development.tiff')
+ggsave('DCA_clinical_development.tiff')
 
 # Decision curve analysis for basic model
 dcurves::dca(
@@ -125,14 +128,14 @@ dcurves::dca(
     size = ''
   ) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/DCA_basic_development.tiff')
+ggsave('DCA_basic_development.tiff')
 
 #########################
 ## External validation ##
 #########################
 
 # Loading data
-A <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed_ANHA.csv')
+A <- read.csv('ELEMENT_NLP_add-on_imputed_ANHA.csv')
 A <- A %>%
   rename(
     model1_outcome = outcome,
@@ -197,7 +200,7 @@ dca_model <- dca(
   thresholds = seq(0, 0.5, 0.01),
   label = list(clinical = 'Full model')
 )
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/DCA_clinical.tiff')
+ggsave('Export R/DCA_clinical.tiff')
 
 # Decision curve analysis: clinical and clinical+NLP
 dcurves::dca(
@@ -231,7 +234,7 @@ dcurves::dca(
     size = ''
   ) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/DCA_clinical_external_validation.tiff')
+ggsave('DCA_clinical_external_validation.tiff')
 # Additional data for clinical interpretation of DCA based on risk thresholds 10%-20%-30%-40%-50%
 # Clinical model
 # Proportion of patients labelled as high-risk
@@ -348,7 +351,7 @@ dcurves::dca(
     size = ''
   ) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/DCA_basic_external_validation.tiff')
+ggsave('DCA_basic_external_validation.tiff')
 # Additional data for clinical interpretation of DCA based on risk thresholds 10%-20%-30%-40%-50%
 # Basic model
 # Proportion of patients labelled as high-risk
