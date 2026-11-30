@@ -45,17 +45,27 @@ external validation).
 - '0. R and package versions'
 - '1. Linkage_datacleaning_JGPN_CBS' - Script for linkage of JGPN primary care cohort to CBS hospitalization and mortality data, including datacleaning
 - '2. Linkage_datacleaning_ANHA_CBS' - Script for linkage of ANHA primary care cohort to CBS hospitalization and mortality data, including datacleaning
-- ... tbd
+- '3. NLP_datacleaning' - Script for additional linkage and datacleaning of NLP-derived signs and symptoms
+- '4. NLP_development' - Script for model development of models 1-4
+- '5. NLP_internal_validation' - Script for internal validation of models 1-4
+- '6. NLP_external_validation' - Script for external validation of models 1-4
+- '7. NLP_comparison_plot' - Script for comparison of predicted risks with and without NLP-derived signs and symptoms, across age, sex, and LRTI diagnosis
+- '8. NLP_decision_curve_analysis' - Script for decision curve analysis and clinical consequence data
 
 **Clean session execution procedure in R:**
 
 - Apply for access to the respective data registries (JPGN, ANHA, DHD, and CBS - see 'availability of data' below)
 - Work within the secured remote research environment of CBS microdata
-- Open R script 1-5 in a clean R session
+- Open R script 1-8 in a clean R session
 - Check whether R and package versions are similar to those reported in script 0 ('R and package versions') on this repository
 - Run '1. Linkage_datacleaning_JGPN_CBS'
 - Run '2. Linkage_datacleaning_ANHA_CBS'
-- ...tbd
+- Run '3. NLP_datacleaning'
+- Run '4. NLP_development'
+- Run '5. NLP_internal_validation'
+- Run '6. NLP_external_validation'
+- Run '7. NLP_comparison_plot'
+- Run '8. NLP_decision_curve_analysis'
 
 **Data availability**
 
@@ -73,4 +83,6 @@ services/customised-services-microdata/microdata-conducting-your-own-research.
 
 - Development_cohort.csv (primary care cohort file of development cohort)
 - Validation_cohort.csv (primary care cohort file of validation cohort)
+- Development_cohort_linked_NLP.csv (additional primary care cohort file of development cohort with NLP-derived signs and symptoms)
+- Validation_cohort_linked_NLP.csv (additional primary care cohort file of validation cohort with NLP-derived signs and symptoms)
 - Data on hospitalization (DHD registry) and mortality (CBS microdata registry)
