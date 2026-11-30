@@ -35,9 +35,9 @@ use, and LRTI diagnosis code), and extended + NLP model (full model + NLP-derive
 
 **Statistical analysis:**
 
-All models were internally validated by bootstrapping (1,000 samples). Subsequently, all models were externally validated in the ANHA cohort. Model performance was assessed 
-and compared based on measures of discrimination (c-statistic), calibration (intercept and slope), distribution of predicted risks, and decision-curve analysis (upon 
-external validation).
+All models were developed using elastic net penalised multivariable logistic regression and internally validated by bootstrapping (1,000 samples). Subsequently, all 
+models were externally validated in the ANHA cohort. Model performance was assessed and compared based on measures of discrimination (c-statistic), calibration (intercept 
+and slope), distribution of predicted risks, and decision-curve analysis (upon external validation).
 
 **Information on R scripts published on this repository:**
 
