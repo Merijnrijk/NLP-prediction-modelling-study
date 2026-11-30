@@ -10,9 +10,11 @@ library(splines)
 library(hexbin)
 options(scipen=999, digits=3)
 
+## Set working directory
+setwd(selectDirectory())
+
 ## Load datasets
-setwd('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes')
-E <- read.csv('H:/Merijn/Extern cohort (JHN)/ELEMENT_PM_1/ELEMENT_PM1_dataset.csv')
+E <- read.csv('ELEMENT_PM1_dataset.csv')
 E2 <- read.csv('ELEMENT_NLP_add-on_imputed.csv')
 E3 <- read.csv('ELEMENT_NLP_add-on_replaced.csv')
 
@@ -131,7 +133,7 @@ ggplot(table_pred, aes(x = clinical, y = clinical_imp)) +
   theme_few() +
   xlab(expression(atop('Pre-test probability', paste('(clinical model)')))) +
   ylab(expression(atop('Post-test probability', paste('(clinical model + NLP-derived predictors)'))))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_plot_imputed.tiff')
+ggsave('comparison_plot_imputed.tiff')
 ggplot(table_pred, aes(x = clinical, y = clinical_rep)) +
   stat_quantile(
     formula = y ~ splines::bs(x, df = 4),
@@ -159,7 +161,7 @@ ggplot(table_pred, aes(x = clinical, y = clinical_rep)) +
   theme_few() +
   xlab(expression(atop('Pre-test probability', paste('(clinical model)')))) +
   ylab(expression(atop('Post-test probability', paste('(clinical model + NLP-derived predictors)'))))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_plot_replaced.tiff')
+ggsave('comparison_plot_replaced.tiff')
 
 ## Plot pre- and post-test difference for baseline characteristics
 # Prepare
@@ -185,7 +187,7 @@ ggplot(summary, aes(x = leeftijd, y = mean_imp_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Mean difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_mean_age_imp.tiff')
+ggsave('comparison_mean_age_imp.tiff')
 ggplot(table_pred, aes(x = leeftijd, y = imp_diff)) +
   stat_quantile(
     formula = y ~ splines::bs(x, df = 4),
@@ -212,7 +214,7 @@ ggplot(table_pred, aes(x = leeftijd, y = imp_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_age_imp.tiff')
+ggsave('comparison_age_imp.tiff')
 ggplot(table_pred, aes(y = imp_diff)) +
   geom_histogram(fill = 'indianred2', colour = 'black') +
   facet_wrap(~geslacht) +
@@ -220,7 +222,7 @@ ggplot(table_pred, aes(y = imp_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_sex_imp.tiff')
+ggsave('comparison_sex_imp.tiff')
 ggplot(table_pred, aes(y = imp_diff)) +
   geom_histogram(fill = 'indianred2', colour = 'black') +
   facet_wrap(~start_icpc) +
@@ -228,7 +230,7 @@ ggplot(table_pred, aes(y = imp_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_icpc_imp.tiff')
+ggsave('comparison_icpc_imp.tiff')
 # Plots voor replaced
 ggplot(summary, aes(x = leeftijd, y = mean_rep_diff)) +
   geom_smooth() +
@@ -238,7 +240,7 @@ ggplot(summary, aes(x = leeftijd, y = mean_rep_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Mean difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_mean_age_rep.tiff')
+ggsave('comparison_mean_age_rep.tiff')
 ggplot(table_pred, aes(x = leeftijd, y = rep_diff)) +
   stat_quantile(
     formula = y ~ splines::bs(x, df = 4),
@@ -265,7 +267,7 @@ ggplot(table_pred, aes(x = leeftijd, y = rep_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_age_rep.tiff')
+ggsave('comparison_age_rep.tiff')
 ggplot(table_pred, aes(y = rep_diff)) +
   geom_histogram(fill = 'cadetblue4', colour = 'black') +
   facet_wrap(~geslacht) +
@@ -273,7 +275,7 @@ ggplot(table_pred, aes(y = rep_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_sex_rep.tiff')
+ggsave('comparison_sex_rep.tiff')
 ggplot(table_pred, aes(y = rep_diff)) +
   geom_histogram(fill = 'cadetblue4', colour = 'black') +
   facet_wrap(~start_icpc) +
@@ -281,21 +283,15 @@ ggplot(table_pred, aes(y = rep_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_icpc_rep.tiff')
-
-####################################################
-## Difference seems more pronounced in pneumonia? ## > See next script
-####################################################
-
-
+ggsave('comparison_icpc_rep.tiff')
 
 ################################
 ## External validation cohort ##
 ################################
 
 # Load data (only imputed)
-anha <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Bronbestanden/External_validation_ cohort.csv')
-A_NLP <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed_ANHA.csv')
+anha <- read.csv('External_validation_ cohort.csv')
+A_NLP <- read.csv('ELEMENT_NLP_add-on_imputed_ANHA.csv')
 
 ## Some last datacleaning
 anha$start_epi <- ymd(anha$start_epi)
@@ -376,7 +372,7 @@ ggplot(table_pred, aes(x = clinical, y = clinical_imp)) +
   xlab(expression(atop('Pre-test probability', paste('(clinical model)')))) +
   ylab(expression(atop('Post-test probability', paste('(clinical model + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_plot_imputed_external.tiff')
+ggsave('comparison_plot_imputed_external.tiff')
 
 ## Plot pre- and post-test difference for baseline characteristics
 # Prepare
@@ -400,7 +396,7 @@ ggplot(summary, aes(x = leeftijd, y = mean_imp_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Mean difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_mean_age_imp_external.tiff')
+ggsave('comparison_mean_age_imp_external.tiff')
 ggplot(table_pred, aes(x = leeftijd, y = imp_diff)) +
   stat_quantile(
     formula = y ~ splines::bs(x, df = 4),
@@ -427,7 +423,7 @@ ggplot(table_pred, aes(x = leeftijd, y = imp_diff)) +
   xlab('Age (years)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_age_imp_external.tiff')
+ggsave('comparison_age_imp_external.tiff')
 ggplot(table_pred, aes(y = imp_diff)) +
   geom_histogram(fill = 'indianred2', colour = 'black') +
   facet_wrap(~geslacht) +
@@ -435,7 +431,7 @@ ggplot(table_pred, aes(y = imp_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_sex_imp_external.tiff')
+ggsave('comparison_sex_imp_external.tiff')
 ggplot(table_pred, aes(y = imp_diff)) +
   geom_histogram(fill = 'indianred2', colour = 'black') +
   facet_wrap(~start_icpc) +
@@ -443,4 +439,4 @@ ggplot(table_pred, aes(y = imp_diff)) +
   xlab('Count (n)') +
   ylab(expression(atop('Difference in pre- and post-test probability', paste('(clinical model vs. clinical + NLP-derived predictors)')))) +
   theme(axis.title.x = element_text(margin = margin(t = 20)), axis.title.y = element_text(margin = margin(r = 20)))
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/comparison_icpc_imp_external.tiff')
+ggsave('comparison_icpc_imp_external.tiff')
