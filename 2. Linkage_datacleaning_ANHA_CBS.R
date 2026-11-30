@@ -1,10 +1,8 @@
-## Set paths for input and output data
-path_input <- # Insert path where input data is stored
-path_output <- # insert path where output will be stored
-
 ## Loading data
 # Replace 'Validation_cohort.csv' with name of development cohort file
-setwd(path_input)
+library(rstudioapi)
+## Set working directory
+setwd(selectDirectory())
 anha <- read.csv('Validation_cohort.csv', header = T, sep = ';')
 
 ## Loading packages
@@ -230,5 +228,4 @@ anha <- anha %>%
     ))
 
 # save dataframe
-setwd(path_output)
 write.csv(anha, 'Validation_cohort_linked.csv')
