@@ -6,13 +6,17 @@ library(lubridate)
 library(glmnet)
 library(CalibrationCurves)
 library(ggthemes)
+library(rstudioapi)
 options(scipen=999, digits=3)
 
+## Set working directory
+setwd(selectDirectory())
+
 ## Load data
-E1 <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed.csv')
-E2 <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_replaced.csv')
-A1 <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_imputed_ANHA.csv')
-A2 <- read.csv('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Dataframes/ELEMENT_NLP_add-on_replaced_ANHA.csv')
+E1 <- read.csv('ELEMENT_NLP_add-on_imputed.csv')
+E2 <- read.csv('ELEMENT_NLP_add-on_replaced.csv')
+A1 <- read.csv('ELEMENT_NLP_add-on_imputed_ANHA.csv')
+A2 <- read.csv('ELEMENT_NLP_add-on_replaced_ANHA.csv')
 
 ## Create models matrices for models based on development imputed datasets
 x1 <- model.matrix(model1_outcome ~ leeftijd*factor(geslacht), data = E1)[,-1]
@@ -82,7 +86,7 @@ ggplot(table_pred) +
   xlim(0, 0.65) +
   ylim(0, 900) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/Predicted_risks_basic_imp_external.tiff')
+ggsave('Predicted_risks_basic_imp_external.tiff')
 ggplot(table_pred) +
   geom_histogram(mapping = aes(x = clinical_imp), colour = 'coral4', fill = 'coral3', binwidth = 0.01, center = 0) +
   xlab('Predicted risk') +
@@ -90,7 +94,7 @@ ggplot(table_pred) +
   xlim(0, 0.65) +
   ylim(0, 900) +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/Predicted_risks_clinical_imp_external.tiff')
+ggsave('Predicted_risks_clinical_imp_external.tiff')
 
 # Calculate model performance measures
 ext_val <- data.frame(matrix(nrow = 10, ncol = 4))
@@ -163,13 +167,13 @@ ggplot(table_pred) +
   xlab('Predicted risk') +
   ylab('LRTI patients (n)') +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/Predicted_risks_basic_rep_external.tiff')
+ggsave('Predicted_risks_basic_rep_external.tiff')
 ggplot(table_pred) +
   geom_histogram(mapping = aes(x = clinical_rep), colour = 'coral4', fill = 'coral3', binwidth = 0.01, center = 0) +
   xlab('Predicted risk') +
   ylab('LRTI patients (n)') +
   theme_few()
-ggsave('H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/Predicted_risks_clinical_rep_external.tiff')
+ggsave('Predicted_risks_clinical_rep_external.tiff')
 
 # Calculate model performance measures
 for (i in c('basic_rep', 'clinical_rep')) {
@@ -182,5 +186,5 @@ for (i in c('basic_rep', 'clinical_rep')) {
 rm(perf, i)
 
 # Save tables
-write.csv(range_risks, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/range_risks_external_validation.csv')
-write.csv(ext_val, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/external_validation.csv')
+write.csv(range_risks, 'range_risks_external_validation.csv')
+write.csv(ext_val, 'external_validation.csv')
