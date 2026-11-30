@@ -245,5 +245,5 @@ for (i in c('basic_rep', 'clinical_rep')) {
 rm(perf, i)
 
 ## Store dataframes
-write.csv(apparent_performance, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/apparent_performance_cc+imp+rep.csv')
-write.csv(range_risks, 'H:/Merijn/Extern cohort (JHN)/NLP add-on study/Export R/range_risks_apparent.csv')
+write.csv(apparent_performance, 'apparent_performance_cc+imp+rep.csv')
+write.csv(range_risks, 'range_risks_apparent.csv')
