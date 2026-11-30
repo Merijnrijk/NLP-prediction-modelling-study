@@ -3,6 +3,7 @@
 ## Load packages
 library(tidyverse)
 library(haven)
+library(rstudioapi)
 
 ## Set working directory
 setwd(selectDirectory())
